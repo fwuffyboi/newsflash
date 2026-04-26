@@ -8,7 +8,7 @@ from api.ical import get_calendar_events
 from api.mo_weather_alert import GetCurrentWeatherWarningsMetOffice
 from api.spotify import get_next_4_tracks_spotify
 
-VERSION = "Beta-1.5.0"
+VERSION = "Beta-1.6.0"
 
 # Set up logging
 rootLogger = logging.getLogger()
@@ -419,7 +419,7 @@ if __name__ == "__main__":
             # print(result)
             if result["error"] != "":
                 return {"error": result["error"]}
-            return {'faces': 1, 'error': ''} # TODO: DEV ONLY
+            return {'faces': result, 'error': ''} # TODO: DEV ONLY
         except Exception as e:
             return {"error": str(e)}
 
