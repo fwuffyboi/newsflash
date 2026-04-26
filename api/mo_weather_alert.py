@@ -10,7 +10,7 @@ def GetCurrentWeatherWarningsMetOffice(uk_region, logger):
     """
 
     url = f"https://weather.metoffice.gov.uk/public/data/PWSCache/WarningsRSS/Region/{uk_region}"
-    # url = f"http://localhost:5173/UK-weathertest.txt" # TESTING URL
+    # url = f"http://localhost:5173/UK-weathertest1.txt" # TESTING URL
     try:
         feed = feedparser.parse(url)
     # todo: add caching (10min only)

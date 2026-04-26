@@ -27,33 +27,30 @@
 
     function bgColour(color: string) {
         if (color === "Red") {
-            return "bg-red-500"
+            return "border-red-500"
         } else if (color === "Amber") {
-            return "bg-orange-500"
+            return "border-orange-500"
         } else if (color === "Yellow") {
-            return "bg-amber-400"
+            return "border-amber-400"
         } else if (color === "Unknown") {
-            return "bg-"
+            return "border-gray-400"
         } else {
-            return "bg-amber-500"
+            return "border-amber-500"
         }
     }
 </script>
 
 <!-- CurrentWeather Alert Area -->
 {#if (weather_alerts.length > 0)}
-    <section class="flex flex-col h-auto text-white">
+    <section class="flex flex-col h-auto text-white font-sans tracking-tight">
 
-        <div class="flex flex-col gap-2 max-w-127">
+        <div class="flex flex-col gap-1 max-w-127">
             {#each weather_alerts as wa_item}
-                <div class="rounded-lg {bgColour(wa_item.level)} w-auto p-2 pt-1">
+                <div class="rounded-lg border-6 bg-gray-800 {bgColour(wa_item.level)} w-auto p-2 pt-1">
                     <div class="flex flex-col">
-                        <div class="flex flex-row gap-2">
-                            <TriangleAlert class="animate-pulse rounded-md p-0.5" size={56} />
-                            <span class="text-lg font-bold">{wa_item.title}</span>
-                        </div>
+                        <span class="text-lg font-bold leading-5 pb-1">{wa_item.title}</span>
                         <hr>
-                        <span>{wa_item.desc}</span>
+                        <span class="font-sans tracking-tight leading-tight pt-1">{wa_item.desc}</span>
                     </div>
                 </div>
             {/each}

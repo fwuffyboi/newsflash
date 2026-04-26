@@ -17,8 +17,10 @@
     let sunset =     $state(0);
     let temp =       $state(0.0);
     let temp_str =   $state('??');
-    let wind =       $state(7.77);
+    let wind =       $state(0.00);
     let icon =       $state("01d");
+    let unit =       $state('fuck knows');
+    let temp_cel =   $state(0.0);
 
     let bg_gradient = $state("")
     let lucide_icon = $state("")
@@ -34,8 +36,16 @@
                 sunrise =  data.data.weather.sunrise;
                 sunset =   data.data.weather.sunset;
                 temp =     data.data.weather.temperature;
+                unit =     data.data.format;
                 wind =     data.data.weather.wind_speed;
                 icon =     data.data.weather.icon;
+
+                if (unit === 'imperial') {
+                    temp_cel = temp - 32
+                    temp_cel = temp_cel / 1.8
+                    console.log(temp_cel)
+                    //68f = 20c
+                }
 
                 // process weather data
                 desc = desc[0].toUpperCase() + desc.slice(1); // uppercase first letter :3
@@ -43,13 +53,19 @@
                 temp_str = Math.round(temp).toString() // :3c
 
                 if (["01d", "01n", "02d", "02n"].includes(icon)) {
-                    if (temp >= 18) {bg_gradient = "from-yellow-400 to-amber-600 bg-linear-150";
-                        if (icon[2] === 'd') {lucide_icon = 'sun'} else {lucide_icon='cloud'}
-                    } else {bg_gradient = "from-gray-400 to-gray-600 bg-linear-150";lucide_icon = 'cloud'}
+                    if (temp_cel >= 18) {
+                        bg_gradient = "from-yellow-400 to-amber-600 bg-linear-150";
+                        if (icon[2] === 'd') {lucide_icon = 'sun'} else {
+                            lucide_icon = 'cloud'
+                        }
+                    }
+                    else {
+                        bg_gradient = "from-gray-400 to-gray-600 bg-linear-150";lucide_icon = 'cloud'
+                    }
                 }
 
                 else if (["03d", "03n", "04d", "04n"].includes(icon)) {
-                    if (temp>=22) { // if temp higher or == to 22, show sun
+                    if (temp_cel>=22) { // if temp_cel higher or == to 22, show sun
                         bg_gradient = "from-yellow-400 to-amber-600 bg-linear-150";lucide_icon='sun'
                     } else {
                         bg_gradient = "from-gray-400 to-gray-600 bg-linear-150";lucide_icon = 'cloud'
@@ -141,11 +157,11 @@
                 <div class="flex flex-row pl-2">
                     <Wind size="23"/>
                     <span class="pl-1">{wind}&nbsp;</span>
-                    <span>{m.weather_kmh_unit()}</span>
+<!--                    <span>{m.weather_kmh_unit()}</span>-->
                 </div>
             </div>
             <div class="text-gray-200">
-                <span>{m.weather_all_units_in_metric()}</span>
+                <span>Temp in {unit}</span>
             </div>
         </div>
 

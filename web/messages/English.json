@@ -15,8 +15,8 @@
 	"weather_kmh_unit": "Km/h",
 
 	"ical_today": "Today's events",
-	"ical_location": "Location",
-	"ical_desc": "Desc.",
+	"ical_location": "Loc",
+	"ical_desc": "Desc",
 
 	"aqi_great_air_quality": "Great air quality!",
 	"aqi_good_air_quality": "Good air quality!",
@@ -29,5 +29,5 @@
 	"spotify_up_next": "Up next",
 	"spotify_now_playing": "Now playing...",
 
-	"data_disclaimer_short": "Data is for informational purposes only and may be incorrect."
+	"data_disclaimer_short": "Data is for informational purposes only and may be incorrect, always consult official sources."
 }

@@ -4,7 +4,7 @@ def get_next_4_tracks_spotify(access_token, access_secret, spotify_language, log
 
     sp = spotipy.Spotify(
         language=spotify_language,
-        requests_timeout=2,
+        requests_timeout=3,
         retries=3,
         auth_manager=SpotifyOAuth(
             client_id=access_token,
@@ -16,7 +16,7 @@ def get_next_4_tracks_spotify(access_token, access_secret, spotify_language, log
 
     playback = sp.current_playback()
     if not playback:
-        logger.warning(f"No playback information found, user is likely not listening to anything. Playback: {playback}")
+        logger.info(f"No playback information found, user is likely not listening to anything. Playback: {playback}")
         return {'error': "NPIF", "message": f"No playback information found, user is likely not listening to anything. Playback: {playback}"}
 
     def format_track(track):

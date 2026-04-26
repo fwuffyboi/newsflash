@@ -35,24 +35,19 @@ let enabled_apis: [string] = $state(['']);
 let spotifyQueueList = [];
 
 let spotifyFixedData = $state({
-    "title":       "Loading...",
-    "album":       "Loading...",
-    "artists":     "Loading...",
+    "title":       "Loading Spotify...",
+    "album":       "",
+    "artists":     "Connecting...",
     "cover":       "",
-    "device_name": "Loading...",
-    "device_type": "Loading...",
-    "duration_ms": 1000,
+    "device_name": "",
+    "device_type": "",
+    "duration_ms": 0,
     "progress_ms": 0,
-    "is_playing":  true,
-    "id":          "Loading...",
+    "is_playing":  false,
+    "id":          "",
     "link":        "",
 
-    "queue":       [
-        {
-            "artists": "Loading...",
-            "cover": "",
-            "track_name": "Loading...", // todo: translate this
-        }]
+    "queue": []
 });
 
 async function startCamera() {
@@ -229,9 +224,9 @@ const getSpotifyNowPlayingData = () => {
 
                         // There __IS NOT__ playback data. Populate the fixedData struct with FAKE data.
                         spotifyFixedData = {
-                            "title":       "Loading...",
+                            "title":       "Loading Spotify...",
                             "album":       "",
-                            "artists":     "",
+                            "artists":     "Connecting...",
                             "cover":       "",
                             "device_name": "",
                             "device_type": "",
@@ -276,15 +271,15 @@ const getSpotifyNowPlayingData = () => {
 
             // since activity is false, we can ignore actually returning real data.
             spotifyFixedData = {
-                "title":       "Loading...",
+                "title":       "Nothing is playing right now...",
                 "album":       "",
-                "artists":     "Checking spotify data...",
+                "artists":     "",
                 "cover":       "",
                 "device_name": "",
                 "device_type": "",
                 "duration_ms": 0,
                 "progress_ms": 0,
-                "is_playing":  true,
+                "is_playing":  false,
                 "id":          "",
                 "link":        "",
 
@@ -294,37 +289,36 @@ const getSpotifyNowPlayingData = () => {
     }
 }
 
-const VERSION = "BETA-0.23.2";
-const COPYRIGHT = "© MIT 2025 Ashley Caramel (fwuffyboi) & Contributors.";
+const VERSION = "BETA-0.27.2";
+const COPYRIGHT = "© MIT 2026 Ashley Caramel (fwuffyboi) & Contributors.";
 const pageTitle = "NewsFlash Application"
 
 </script>
 
 <svelte:head>
 	<title>{pageTitle}</title>
-	<meta name="description" content="Ashley's shitty smart mirror project!." />
+	<meta name="description" content="Ashley's shitty smart mirror project!" />
 </svelte:head>
 
 
-<div class="w-screen h-screen">
+<div class="w-screen h-screen text-white pr-1">
 
 <!--    If error section-->
-    <section class="flex flex-col justify-right items-end pr-5 pb-4 italic text-white">
+    <section class="flex flex-col justify-right items-end pr-1">
 
         {#if activity || activityHTTPError !== ''}
-            <div class="flex flex-col text-right">
-                <div class="flex flex-row">
-                    <FaceInfoWidget FaceDetected={CameraResult} FaceNo={CameraFaces} Status={CameraStatus} Timeout={ACTIVITY_TIMEOUT}/>
-                    <div class="flex flex-col">
-                        <span class="font-[Funnel_Display] font-bold text-5xl">{time}</span>
-                        <SimpleHello />
-                    </div>
+            <div class="flex flex-row text-right ml-auto gap-2">
+<!--                <FaceInfoWidget FaceDetected={CameraResult} FaceNo={CameraFaces} Status={CameraStatus} Timeout={ACTIVITY_TIMEOUT}/>-->
+
+                <div class="flex flex-col">
+                    <span class="font-extrabold text-5xl">{time}</span>
+                    <SimpleHello />
                 </div>
             </div>
         {/if}
 
         {#if activityHTTPError !== '' || WebUIHalt !== ''}
-            <section class="flex flex-row justify-right items-end p-1 gap-2 animate-pulse text-white">
+            <section class="flex flex-row justify-right items-end p-1 gap-2 animate-pulse">
                 <CloudAlert />
                 <div class="flex flex-col">
                     <span class="italic text-right">{activityHTTPError}</span>
@@ -336,7 +330,7 @@ const pageTitle = "NewsFlash Application"
 
 <!--    Activity section (working order)-->
     {#if activity}
-        <section class="flex flex-col justify-right items-end gap-3 pr-1">
+        <section class="flex flex-col justify-right items-end gap-3">
             <!--Here, add all the nested components.
             Use svelte's html logic to check if that one should be active right now.-->
 
@@ -372,14 +366,14 @@ const pageTitle = "NewsFlash Application"
 
 {#if activity || activityHTTPError !== ''}
     <!-- Bottom right and left corners -->
-    <div class="text-white fixed bottom-1 left-1 mb-0">
+    <div class=" fixed bottom-1 left-1 mb-0 text-white">
         <div class="flex flex-col">
             <span class="italic ">UI:{VERSION} | API:{API_VERSION}</span>
             <span class="italic">{COPYRIGHT}</span>
         </div>
 
         <div class="flex flex-col italic font-thin tracking-tighter animate-pulse w-180">
-            <span class="font-bold">{m.disclaimer()}</span>
+            <span class="font-bold">{m.data_disclaimer_short()}</span>
 <!--            <span class="font-medium">{m.locale_visit()}<a href="/locale">/locale</a>. {m.locale_current({ locale: getLocale() })}</span>-->
         </div>
     </div>
@@ -389,7 +383,7 @@ const pageTitle = "NewsFlash Application"
 <!--    </div>-->
 {/if}
 
-<div class="">
+<div class="hidden">
     <video bind:this={videoEl} autoplay playsinline><track kind="captions" src=""></video>
     <canvas
             bind:this={canvasEl}

@@ -17,7 +17,7 @@
 {/if}
 
     <!-- For when music is playing! -->
-{#if songName !== "Loading..." && nowPlaying }
+{#if nowPlaying }
     <section class="h-60 max-w-250 flex flex-row gap-2 font-sans">
 
         <!--        Now playing -->
@@ -42,26 +42,25 @@
 
             </div>
 
-            <span class="font-light text-gray-300 italic tracking-tight animate-pulse mt-auto">{m.spotify_now_playing()}</span>
-            <span class="font-bold text-white text-4xl tracking-tight text-balance overflow-ellipsis line-clamp-2 pr-0.5">{songName}</span>
+<!--            <span class="font-light text-gray-300 italic tracking-tight animate-pulse mt-auto">{m.spotify_now_playing()}</span>-->
+            <span class="mt-auto font-bold text-white text-4xl tracking-tight text-balance overflow-ellipsis leading-tight line-clamp-2 pr-0.5">{songName}</span>
 
             <!-- Artist name -->
-            <span class="text-2xl text-white font-thin overflow-ellipsis line-clamp-2">{songArtists}</span>
+            <span class="text-2xl italic text-white font-thin overflow-ellipsis line-clamp-2">{songArtists}</span>
 
         </div>
         <img class="h-full w-auto aspect-square mask-y-from-95% mask-x-from-95%" alt="The cover image for the album '{albumName}' by '{songArtists}'." src={albumImg} id="aac" crossOrigin="anonymous" />
 
 <!--        Queue -->
-        <div class="flex flex-col w-50 rounded-md text-white">
-            <span class="px-2 pb-0.5 font-black italic text-2xl">{m.spotify_up_next()}</span>
-            <hr class="">
+        <div class="flex flex-col w-50 rounded-md text-white gap-1">
+            <span class="pl-0.5 pb-0.5 font-black underline text-2xl">{m.spotify_up_next()}</span>
 
             {#each queue as q}
-                <div class="flex flex-row gap-1 px-1 truncate">
-                    <div class="max-w-10 pt-2 aspect-square">
-                        <img class="mask-y-from-92% mask-x-from-92% rounded-md" src={q.cover} alt="">
+                <div class="flex flex-row truncate">
+                    <div class="max-w-11.5 aspect-square">
+                        <img class="mask-y-from-90% mask-x-from-90% rounded-md" src={q.cover} alt="">
                     </div>
-                    <div class="flex flex-col truncate">
+                    <div class="flex flex-col truncate pt-1.5 pl-0.5 leading-4.5">
                         <span class="font-bold">{q.track_name}</span>
                         <span class="">{q.artists}</span>
                     </div>
@@ -74,7 +73,7 @@
 {/if}
 
 
-{#if songName === "Loading..." && nowPlaying }
+{#if songName === "Loading Spotify..."}
     <section class="h-60 max-w-250 flex flex-row gap-2 pr-5">
 
         <!--        Loading just before initiation -->

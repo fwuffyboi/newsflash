@@ -8,7 +8,7 @@ from api.ical import get_calendar_events
 from api.mo_weather_alert import GetCurrentWeatherWarningsMetOffice
 from api.spotify import get_next_4_tracks_spotify
 
-VERSION = "Beta-1.2.0"
+VERSION = "Beta-1.5.0"
 
 # Set up logging
 rootLogger = logging.getLogger()
@@ -63,11 +63,12 @@ if __name__ == "__main__":
     # Take variables from the .env file and set them here
 
     HOST = os.getenv("HOST", "0.0.0.0")
-    PORT = int(os.getenv("PORT", "8080")) # convert to int on the fly
+    PORT = int(os.getenv("PORT", "4000")) # convert to int on the fly
 
     OPEN_WEATHER_ENABLED = os.getenv( "OPEN_WEATHER_ENABLED" , "false")  # Default to true if not set
-    OPEN_WEATHER_API_KEY = os.getenv( "OPEN_WEATHER_API_KEY",  "NOTSET")
+    OPEN_WEATHER_API_KEY = os.getenv( "OPEN_WEATHER_API_KEY" , "NOTSET")
     OPEN_WEATHER_LANGUAGE = os.getenv("OPEN_WEATHER_LANGUAGE", "en")  # Default to "en" if not set
+    OPEN_WEATHER_UNIT = os.getenv("OPEN_WEATHER_UNIT"        , "metric")
 
     LOCATION = os.getenv("LOCATION") # This is only what's in the .env, don't use this for any functions
 
@@ -309,7 +310,7 @@ if __name__ == "__main__":
         if not OPEN_WEATHER_API_KEY:
             return {"error": "Please set the OPEN_WEATHER_API_KEY in the .env file."}, 403
 
-        resp = get_current_weather(OPEN_WEATHER_API_KEY, LOCATION_COORDS, OPEN_WEATHER_LANGUAGE, logging)
+        resp = get_current_weather(OPEN_WEATHER_API_KEY, LOCATION_COORDS, OPEN_WEATHER_LANGUAGE, OPEN_WEATHER_UNIT, logging)
 
         if resp["error"]:
             return {"error": "Could not get current weather data. Please check the logs.", "data": {}}
@@ -324,7 +325,7 @@ if __name__ == "__main__":
         if not OPEN_WEATHER_API_KEY:
             return {"error": "Please set the OPEN_WEATHER_API_KEY in the .env file."}, 403
 
-        resp = get_weather_forecast(OPEN_WEATHER_API_KEY, LOCATION_COORDS, OPEN_WEATHER_LANGUAGE, logging)
+        resp = get_weather_forecast(OPEN_WEATHER_API_KEY, LOCATION_COORDS, OPEN_WEATHER_LANGUAGE, OPEN_WEATHER_UNIT, logging)
 
         if resp["error"]:
             return {"error": "Could not get forecasted weather data. Please check the logs.", "data": {}}

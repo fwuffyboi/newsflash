@@ -11,7 +11,7 @@
             "hasEnded": false,
             "location": "",
             "start": "",
-            "title": "Loading events...",
+            "title": "Loading your calendar...",
         }
     ]);
     let message = $state();
@@ -32,59 +32,81 @@
     function Coie (hasEnded) {
         if (hasEnded) {
             return "line-through"
-        } else {
-            return ""
-        }
-    }
-
-    function allday (start, end) {
-        if (start === "" && end === "") {
-            return "bg-blue-500"
         }
     }
 
 </script>
 
-<section class="h-fit w-100 max-w-127 rounded-md bg-gradient-to-tr from-blue-800 to-cyan-900">
+<section class="h-fit w-100 max-w-127 rounded-md bg-gradient-to-tr from-blue-800 to-blue-300">
 
-    <div class="pt-2 px-3 pb-1 flex flex-row text-white font-bold text-lg ">
+    <div class="pt-2 px-3 pb-1 flex flex-row text-white font-bold text-lg">
         <CalendarFold size="25" />
 <!--        <span class="pl-1 underline">{m.ical_today()}, {d.getDate()} {d.toLocaleString(getLocale(), { month: 'long' })} {d.getFullYear()}</span>-->
-        <span class="pl-1 underline">{m.ical_today()}</span>
+        <span class="pl-1 underline w-70">{m.ical_today()}</span>
+        <span class="pl-1 text-xs text-right tracking-tighter animate-pulse">Try to be ready 10 minutes BEFORE leaving!</span>
 
     </div>
 
-    <div class="flex flex-col rounded-lg pl-2 pb-4 pt-1 text-white">
+    <div class="flex flex-col rounded-lg pl-2 pb-4 pt-1 pr-2 text-white">
         <div class="flex flex-col max-w-160">
 
             {#each events as e}
                 <div class="{Coie(e.hasEnded)} pb-1">
-                    <div class="flex flex-col">
-                        <div class="flex flex-row justify-between pr-4">
 
-                            <span class="w-67 truncate font-semibold pl-2 rounded-md {allday(e.start, e.end)}">{e.title}</span>
-
-                            {#if e.start !== "" && e.end !== ""}
+                    {#if e.start !== "" && e.end !== ""}
+                        <!--Normal event-->
+                        <div class="flex flex-col bg-gradient-from-tr from-blue-800 to-blue-300 rounded-md pb-1">
+                            <div class="flex flex-row justify-between pr-2">
+                                <span class="w-67 truncate font-semibold pl-2">{e.title}</span>
                                 <span>{e.start} - {e.end}</span>
+                            </div>
+
+                            {#if e.desc.length > 0}
+                                <div class="flex flex-row w-94 font-thin pl-2 gap-1">
+                                    <span>{m.ical_desc()}:</span>
+                                    <span class="line-clamp-2">{e.desc}</span>
+                                </div>
                             {/if}
 
+                            {#if e.location.length > 0}
+                                {#if e.start !== "" && e.end !== ""}
+                                    <div class="flex flex-row font-thin tracking-tighter pl-2 gap-1">
+                                        <span>{m.ical_location()}:</span>
+                                        <span class="line-clamp-2">{e.location}</span>
+                                    </div>
+                                {/if}
+                            {/if}
                         </div>
 
-                        <!--{#if e.desc.length > 0}-->
-                        <!--    <div class="flex flex-row line-clamp-2 italic font-thin">-->
-                        <!--        <span class="font-bold">{m.ical_desc()}:&nbsp;</span>-->
-                        <!--        <span>{e.desc}</span>-->
-                        <!--    </div>-->
-                        <!--{/if}-->
+                    {:else }
+                        <!--All-day event-->
 
-                        {#if e.location.length > 0}
-                            <div class="flex flex-row line-clamp-2 italic font-thin tracking-tighter">
-<!--                                <span class="font-semibold">{m.ical_location()}:&nbsp;</span>-->
-                                <span>{e.location}</span>
+                        <div class="flex flex-col bg-gradient-from-tr from-blue-800 to-blue-300 rounded-md pb-1">
+                            <div class="flex flex-row justify-between pr-2">
+                                <span class="w-67 truncate font-semibold pl-2">{e.title}</span>
+                                {#if e.title !== "Loading your calendar..."}
+                                    <span>All day</span>
+                                {/if}
                             </div>
-                        {/if}
 
-                    </div>
+                            {#if e.desc.length > 0}
+                                <div class="flex flex-row w-94 font-thin pl-2 gap-1">
+                                    <span>{m.ical_desc()}:</span>
+                                    <span class="line-clamp-2">{e.desc}</span>
+                                </div>
+                            {/if}
+
+                            {#if e.location.length > 0}
+                                {#if e.start !== "" && e.end !== ""}
+                                    <div class="flex flex-row w-70 truncate font-thin tracking-tighter pl-2 gap-1">
+                                        <span>{m.ical_location()}:</span>
+                                        <span class="line-clamp-2">{e.location}</span>
+                                    </div>
+                                {/if}
+                            {/if}
+                        </div>
+
+                    {/if}
                 </div>
             {/each}
 

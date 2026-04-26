@@ -3,18 +3,17 @@ from datetime import datetime
 import requests
 
 
-def get_current_weather(api_key, location, language, logger):
+def get_current_weather(api_key, location, language, unit, logger):
     """
     Fetches the current weather for a given location using the Open CurrentWeather Map API.
 
     :param api_key: Open CurrentWeather Map API key.
     :param location: The location for which to fetch the weather. String or dict with 'latitude' and 'longitude'.
     :param language: The language for the weather description.
-    :param logger:
     :return: A dictionary containing the current weather data.
     """
 
-    url = f"https://api.openweathermap.org/data/2.5/weather?units=metric&lang={language}&lat={location['coords'][0]}&lon={location['coords'][1]}&appid={api_key}"
+    url = f"https://api.openweathermap.org/data/2.5/weather?units={unit}&lang={language}&lat={location['coords'][0]}&lon={location['coords'][1]}&appid={api_key}"
     response = requests.get(url)
 
     if response.status_code == 200:  # yippee! it works :3
@@ -31,7 +30,7 @@ def get_current_weather(api_key, location, language, logger):
                 },
                 "day": datetime.now().strftime("%A"),
                 "time": datetime.now().strftime("%I:%M"),
-                "format": 'metric',
+                "format": unit,
                 "weather": {
                     "description": weather_data['weather'][0]['description'],
                     "temperature": weather_data['main']['temp'],
@@ -47,14 +46,14 @@ def get_current_weather(api_key, location, language, logger):
         }
 
     else:
-        logging.error(f"Error fetching weather data. Status: {response.status_code} --- Response: {response.text}")
+        logger.error(f"Error fetching weather data. Status: {response.status_code} --- Response: {response.text}")
         return {
             "error": f"Error fetching weather data. Status: {response.status_code} --- Response: {response.text}",
             "data": {}
         }
 
 
-def get_weather_forecast(api_key, location, language, logger):
+def get_weather_forecast(api_key, location, language, unit, logger):
     """
     Fetches the weather forecast for a given location using the OpenWeatherMap API.
 
@@ -67,7 +66,7 @@ def get_weather_forecast(api_key, location, language, logger):
 
     ld = location
 
-    url = f"https://api.openweathermap.org/data/2.5/forecast?units=metric&lang={language}&lat={ld['coords'][0]}&lon={ld['coords'][1]}&appid={api_key}"
+    url = f"https://api.openweathermap.org/data/2.5/forecast?units={unit}&lang={language}&lat={ld['coords'][0]}&lon={ld['coords'][1]}&appid={api_key}"
     response = requests.get(url)
     if response.status_code == 200:
         return {"error": "", "data": response.json()}

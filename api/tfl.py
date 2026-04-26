@@ -1,6 +1,8 @@
 import requests
 
 
+cache = dict()
+
 def all_train_status_tfl(logger):
     """
     Fetches the status of all TFL (Transport for London) train lines.

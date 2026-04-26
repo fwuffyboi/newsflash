@@ -24,8 +24,10 @@ def get_calendar_events(cal_url, logger):
         end_of_today = datetime.combine(today, time.max, tzinfo=local_tz)
 
         query = recurring_ical_events.of(cal)
-        all_events = query.between(start_of_today,
-                                   end_of_today + timedelta(seconds=1))  # include events ending at 23:59:59
+        all_events = query.between(
+            start_of_today,
+            end_of_today
+        )
 
         next_events = []
 
@@ -33,11 +35,11 @@ def get_calendar_events(cal_url, logger):
             # if no events today, add one fake one.
             next_events.append(
                 {
-                    "title": "No events today!",
+                    "title": "Nothing's scheduled today!",
                     "desc": "",
                     "start": "",
                     "end": "",
-                    "location": "",
+                    "location": "Enjoy your day!",
                     "duration": "All day",
                     "hasEnded": False,
                 }
