@@ -1,5 +1,8 @@
-tailwind.config = {
-		theme: {
-				extend: {}
+module.exports = {
+	theme: {
+		fontFamily: {
+			'sans': ['"Noto Sans"'],
+			'display': ['Oswald'],
 		}
+	}
 }
