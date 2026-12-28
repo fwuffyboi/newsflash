@@ -33,3 +33,7 @@ The content featured in this application is copyrighted by other sources includi
  - the Government of the United Kingdom
  - Met Office
  - Spotify AB
+
+### Current example of the dashboard
+<img width="588" height="330" alt="Image of the Newsflash dashboard" src="https://github.com/user-attachments/assets/1e683fbb-8f78-4f76-8396-75a1ab4f757c" />
+
